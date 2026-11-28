@@ -1,0 +1,476 @@
+/* Подключение шрифтов Manrope и Cormorant Garamond из Google Fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Основные цветовые переменные приложения. */
+:root {
+    --bg: #100e13;
+    --panel: #19161e;
+    --panel2: #231d29;
+    --line: #39303e;
+
+    --text: #e9e3e9;
+    --muted: #a69ba9;
+
+    --accent: #b58b9d;
+    --accent2: #92758f;
+
+    --gold: #b49a72;
+    --danger: #bd737b;
+}
+
+/* Единая модель расчёта размеров элементов. */
+* {
+    box-sizing: border-box;
+}
+
+/* Основные стили страницы. */
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 80% 0%, #382638 0, transparent 35%),
+        radial-gradient(ellipse at 0% 45%, #211a27 0, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: Manrope, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Выделение текста. */
+::selection {
+    background: #745267;
+    color: #fff;
+}
+
+/* Верхняя панель навигации. */
+header {
+    min-height: 76px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(calc((100% - 1180px) / 2), 28px);
+    gap: 30px;
+    background: #100e13ed;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(14px);
+}
+
+/* Название игрового магазина. */
+.brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* Выделение части названия магазина. */
+.brand span {
+    color: var(--accent);
+}
+
+/* Контейнер ссылок навигации. */
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Ссылки навигационного меню. */
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .2s, background .2s;
+}
+
+/* Стили активной ссылки и ссылки при наведении. */
+nav a:hover,
+nav a.active {
+    background: var(--panel2);
+    color: var(--accent);
+}
+
+/* Стили информационных меток пользователя и предметов. */
+.user-chip,
+.tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: #b58b9d12;
+    border: 1px solid #b58b9d44;
+    border-radius: 30px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+/* Основная область содержимого страницы. */
+main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 58px 28px 90px;
+}
+
+/* Главный информационный блок страницы. */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 36px 42px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background:
+        linear-gradient(120deg, #2a202e, #19151e 70%);
+    margin-bottom: 58px;
+    box-shadow: 0 16px 45px #00000025;
+}
+
+/* Небольшой заголовок над основным названием раздела. */
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin: 0 0 12px;
+}
+
+/* Основной заголовок страницы. */
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 600;
+    margin: 0 0 14px;
+    letter-spacing: .2px;
+}
+
+/* Заголовки второго уровня. */
+h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+/* Заголовки третьего уровня. */
+h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 13px 0 8px;
+}
+
+/* Цвет и межстрочный интервал вспомогательного текста. */
+.hero p:not(.eyebrow),
+.item-info p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* Карточка с балансом игровой валюты. */
+.balance-card {
+    min-width: 210px;
+    padding: 22px;
+    border: 1px solid #b49a7255;
+    background: #b49a7210;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Подпись внутри карточки баланса. */
+.balance-card span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+/* Отображение суммы баланса. */
+.balance-card strong,
+.profile-balance {
+    font-size: 28px;
+    color: var(--gold);
+}
+
+/* Дополнительная информация в карточке баланса. */
+.balance-card small {
+    color: var(--muted);
+}
+
+/* Заголовок секции и вспомогательная информация. */
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Стиль второстепенного текста. */
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Сетка карточек предметов магазина. */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+/* Общие стили карточек предметов и информационных панелей. */
+.item-card,
+.panel {
+    background: linear-gradient(145deg, #1d1922, #17141b);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #00000020;
+}
+
+/* Расположение содержимого карточки предмета. */
+.item-card {
+    display: flex;
+    min-height: 210px;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+/* Небольшой эффект при наведении на карточку. */
+.item-card:hover {
+    border-color: #806478;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #00000035;
+}
+
+/* Область с изображением или символом предмета. */
+.item-art {
+    width: 105px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 44px;
+    color: var(--accent);
+    background: linear-gradient(145deg, #392b3d, #211a29);
+    border-right: 1px solid var(--line);
+}
+
+/* Текстовая часть карточки предмета. */
+.item-info {
+    padding: 20px;
+    flex: 1;
+}
+
+/* Описание предмета. */
+.item-info p {
+    font-size: 12px;
+    min-height: 38px;
+}
+
+/* Компактный вариант информационной метки. */
+.tag {
+    font-size: 9px;
+    padding: 5px 8px;
+}
+
+/* Строка с ценой предмета и кнопкой покупки. */
+.buy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 10px;
+}
+
+/* Выделение стоимости предмета. */
+.buy-row strong {
+    color: var(--gold);
+}
+
+/* Общий стиль кнопок интерфейса. */
+button {
+    border: 1px solid #c49cad;
+    background: linear-gradient(135deg, #b58b9d, #98758e);
+    color: #19131b;
+    font: 800 12px Manrope, sans-serif;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: filter .2s, transform .2s, box-shadow .2s;
+}
+
+/* Визуальная реакция кнопки на наведение. */
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px #b58b9d30;
+}
+
+/* Визуальное состояние кнопки при нажатии. */
+button:active {
+    transform: translateY(0);
+}
+
+/* Всплывающее уведомление о результате операции. */
+.notice {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    max-width: 390px;
+    padding: 15px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: #241c29;
+    color: var(--text);
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+    box-shadow: 0 10px 30px #00000055;
+}
+
+/* Отображение активного уведомления. */
+.notice.show {
+    opacity: 1;
+}
+
+/* Оформление уведомления об ошибке. */
+.notice.error {
+    border-color: var(--danger);
+    background: #321d27;
+}
+
+/* Нижняя часть страницы. */
+footer {
+    text-align: center;
+    color: #807582;
+    border-top: 1px solid var(--line);
+    padding: 24px;
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+/* Информационная панель профиля игрока. */
+.panel {
+    padding: 28px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+}
+
+/* Аватар игрока в профиле. */
+.profile-avatar {
+    width: 92px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #b58b9d, #6e5876);
+    color: #17121a;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #b58b9d25;
+}
+
+/* Отображение баланса в профиле игрока. */
+.profile-balance {
+    margin-top: 24px;
+}
+
+/* Общие стили таблиц. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Ячейки заголовков и строк таблицы. */
+th,
+td {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+/* Оформление заголовков таблицы. */
+th {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Удаление нижней границы у последней строки таблицы. */
+tr:last-child td {
+    border: 0;
+}
+
+/* Подсветка строк таблицы при наведении. */
+tbody tr:hover {
+    background: #b58b9d0a;
+}
+
+/* Видимая рамка при переходе по элементам клавиатурой. */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Адаптация интерфейса для экранов шириной до 760 пикселей. */
+@media (max-width: 760px) {
+
+    /* Перестроение верхней панели навигации. */
+    header {
+        height: auto;
+        padding: 18px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Перенос навигационного меню на отдельную строку. */
+    nav {
+        order: 3;
+        width: 100%;
+        overflow: auto;
+    }
+
+    /* Вертикальное расположение элементов главного блока. */
+    .hero {
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Адаптация карточки баланса под ширину экрана. */
+    .balance-card {
+        min-width: 0;
+    }
+
+    /* Вертикальное расположение заголовка секции. */
+    .section-head {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Вертикальное расположение элементов профиля. */
+    .panel {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    /* Уменьшение внешних отступов основной области. */
+    main {
+        padding: 35px 18px 65px;
+    }
+}
