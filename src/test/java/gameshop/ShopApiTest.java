@@ -129,6 +129,29 @@ class ShopApiTest {
     }
 
     /**
+     * Проверяет отказ при покупке несуществующего товара известным игроком.
+     * Ожидается HTTP 404 Not Found, неизменный баланс и пустой инвентарь.
+     */
+    @Test
+    void purchaseMissingItemReturnsNotFoundAndLeavesAccountUnchanged()
+            throws Exception {
+
+        mvc.perform(post("/api/purchases")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"playerId\":1,\"itemId\":999}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("ITEM_NOT_FOUND"));
+
+        mvc.perform(get("/api/players/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.balance").value(1000));
+
+        mvc.perform(get("/api/players/1/inventory"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
+    }
+
+    /**
      * Проверяет отказ в покупке при недостатке средств.
      * После неудачной операции баланс должен остаться
      * неизменным, а инвентарь — пустым.
